@@ -1,0 +1,134 @@
+{
+  "contentrating": "Everyone",
+  "description": "Nachoneko 云端酣睡动态壁纸（纯 WebGL1 + Canvas2D 离线渲染，适配 3440×1440 带鱼屏与任意屏幕比例）。\n\n✦ 原画无损拆层 + 类 Live2D 局部动画：睡眠呼吸、双耳随机弹动、尾巴轻摇、发丝/翅膀/蝴蝶结/丝带飘动、键帽波浪与光环浮沉\n✦ 跟手 2.5D 立体鼠标视差（丝带 / 云枕 / 抱枕键帽 / 人物光环 / 前景独立星星多深度分层）\n✦ 纯净粉彩氛围：漂浮白云、闪烁星辰、光环绕圈高光、睡梦 z Z 气泡与可调强度的星辰鼠标拖尾\n✦ 点击互动彩蛋：点击猫猫脑袋抖耳冒爱心，点击右侧独立小星星转圈弹跳\n✦ 针对 Wallpaper Engine 内嵌渲染器加固：零模糊滤镜、纯离线无外链、支持暂停与帧率限制",
+  "file": "index.html",
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "schemecolor": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0.929 0.965 1"
+      },
+      "parallax": {
+        "editable": true,
+        "max": 200,
+        "min": 0,
+        "order": 1,
+        "step": 5,
+        "text": "鼠标视差 (%)",
+        "type": "slider",
+        "value": 100
+      },
+      "motion": {
+        "editable": true,
+        "max": 200,
+        "min": 0,
+        "order": 2,
+        "step": 5,
+        "text": "整体动效幅度 (%)",
+        "type": "slider",
+        "value": 100
+      },
+      "scale": {
+        "editable": true,
+        "max": 130,
+        "min": 70,
+        "order": 3,
+        "step": 1,
+        "text": "主体缩放 (%)",
+        "type": "slider",
+        "value": 100
+      },
+      "clouds": {
+        "editable": true,
+        "max": 200,
+        "min": 0,
+        "order": 4,
+        "step": 5,
+        "text": "漂浮白云 (%)",
+        "type": "slider",
+        "value": 100
+      },
+      "sparkles": {
+        "editable": true,
+        "max": 200,
+        "min": 0,
+        "order": 5,
+        "step": 5,
+        "text": "星空与浮尘 (%)",
+        "type": "slider",
+        "value": 100
+      },
+      "haloglow": {
+        "editable": true,
+        "max": 200,
+        "min": 0,
+        "order": 6,
+        "step": 5,
+        "text": "光环辉光 (%)",
+        "type": "slider",
+        "value": 100
+      },
+      "cursortrail": {
+        "editable": true,
+        "max": 200,
+        "min": 0,
+        "order": 7,
+        "step": 5,
+        "text": "鼠标星辰拖尾 (%)",
+        "type": "slider",
+        "value": 100
+      },
+      "sleepyz": {
+        "order": 8,
+        "text": "睡梦 z Z 气泡",
+        "type": "bool",
+        "value": true
+      },
+      "eartwitch": {
+        "order": 9,
+        "text": "猫耳弹动与点击互动",
+        "type": "bool",
+        "value": true
+      },
+      "fpslimit": {
+        "order": 10,
+        "text": "帧率限制",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "跟随屏幕 / 不限",
+            "value": "0"
+          },
+          {
+            "label": "流畅 60 FPS",
+            "value": "60"
+          },
+          {
+            "label": "省电 30 FPS",
+            "value": "30"
+          }
+        ]
+      },
+      "showpanel": {
+        "order": 11,
+        "text": "显示桌面内嵌调节面板（也可将鼠标移至桌面右上角呼出）",
+        "type": "bool",
+        "value": false
+      }
+    }
+  },
+  "preview": "preview.jpg",
+  "tags": [
+    "Anime",
+    "Relaxing",
+    "Cartoon"
+  ],
+  "title": "Nachoneko · 云端酣睡动态壁纸 (带鱼屏适配)",
+  "type": "web",
+  "version": 4,
+  "visibility": "private"
+}

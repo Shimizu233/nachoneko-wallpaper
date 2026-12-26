@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nachoneko · Cloud Dream Dynamic Wallpaper</title>
+  <style>
+    :root {
+      --sky: #edf6ff;
+      --ink: #4a6592;
+      --ink-soft: #7f99c4;
+      --line: #cfe0f8;
+      --accent: #7daef2;
+      --accent-strong: #5f95e6;
+      --card: rgba(255, 255, 255, 0.95);
+      --pill: rgba(255, 255, 255, 0.92);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--sky);
+      font-family: "Quicksand", "Nunito", "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #stage {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--sky);
+    }
+
+    /* Hover-only top-right trigger pill: works in BOTH Wallpaper Engine desktop & browser */
+    #panel-toggle {
+      position: fixed;
+      top: 38px;
+      right: 38px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--pill);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(124, 160, 214, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: transform 0.10s ease-out, box-shadow 0.16s ease, background 0.16s ease, opacity 0.10s ease-out;
+    }
+    body.corner-hot #panel-toggle {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition: transform 0.18s ease, box-shadow 0.16s ease, background 0.16s ease, opacity 0.20s ease;
+    }
+    #panel-toggle:hover {
+      transform: translateY(1px);
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(124, 160, 214, 0.26);
+    }
+    body.panel-open #panel-toggle {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+    }
+
+    /* Compact pastel cloud control card (solid translucent surface for CEF/WE GPU safety) */
+    #panel {
+      position: fixed;
+      top: 38px;
+      right: 38px;
+      z-index: 30;
+      width: 348px;
+      max-height: calc(100vh - 76px);
+      overflow-y: auto;
+      border-radius: 24px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      box-shadow: 0 14px 36px rgba(114, 152, 208, 0.22);
+      padding: 15px 20px 14px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px) scale(0.98);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    body.panel-open #panel {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e4effc;
+    }
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-badge {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffd97d;
+      box-shadow: 0 0 0 3px #fff4cc;
+    }
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #dce9fb;
+      background: #f5faff;
+      color: var(--ink-soft);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: #e8f3ff;
+      color: var(--ink);
+    }
+
+    .ctrl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ctrl-slider {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .ctrl-val {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2effd;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(95, 149, 230, 0.28);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      border-color: var(--accent-strong);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(95, 149, 230, 0.28);
+    }
+
+    .divider {
+      height: 1px;
+      background: #e9f2fd;
+      margin: 2px 0;
+    }
+
+    .ctrl-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #dce8f8;
+      transition: background 0.16s ease;
+    }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(80, 114, 168, 0.25);
+      transition: transform 0.16s ease;
+    }
+    .switch input:checked + .switch-track {
+      background: var(--accent);
+    }
+    .switch input:checked + .switch-track::after {
+      transform: translateX(20px);
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #eef5fe;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(114, 152, 208, 0.18);
+    }
+
+    .panel-foot {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid #e4effc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .foot-hint {
+      font-size: 12.5px;
+      color: #8ea6cc;
+      line-height: 1.35;
+    }
+    .reset-btn {
+      border: 1px solid #cfe0f8;
+      background: #f5faff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+    .reset-btn:hover {
+      background: #e5f1ff;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <button id="panel-toggle" type="button" title="按 H 键也可显隐调节面板">
+    <span>✦</span>
+    <span>壁纸调节</span>
+  </button>
+
+  <aside id="panel" aria-label="壁纸调节面板">
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="panel-badge"></span>
+        <span>Nachoneko · 壁纸调节</span>
+      </div>
+      <button id="panel-close" class="icon-btn" type="button" title="关闭 (H)">×</button>
+    </div>
+
+    <div class="ctrl-list">
+      <label class="ctrl-slider">
+        <span class="ctrl-row"><span>鼠标视差</span><span class="ctrl-val" data-val="parallax">100%</span></span>
+        <input type="range" data-param="parallax" min="0" max="200" step="5" value="100" />
+      </label>
+
+      <label class="ctrl-slider">
+        <span class="ctrl-row"><span>整体动效幅度</span><span class="ctrl-val" data-val="motion">100%</span></span>
+        <input type="range" data-param="motion" min="0" max="200" step="5" value="100" />
+      </label>
+
+      <label class="ctrl-slider">
+        <span class="ctrl-row"><span>主体缩放</span><span class="ctrl-val" data-val="scale">100%</span></span>
+        <input type="range" data-param="scale" min="70" max="130" step="1" value="100" />
+      </label>
+
+      <label class="ctrl-slider">
+        <span class="ctrl-row"><span>漂浮白云</span><span class="ctrl-val" data-val="clouds">100%</span></span>
+        <input type="range" data-param="clouds" min="0" max="200" step="5" value="100" />
+      </label>
+
+      <label class="ctrl-slider">
+        <span class="ctrl-row"><span>星空与浮尘</span><span class="ctrl-val" data-val="sparkles">100%</span></span>
+        <input type="range" data-param="sparkles" min="0" max="200" step="5" value="100" />
+      </label>
+
+      <label class="ctrl-slider">
+        <span class="ctrl-row"><span>光环辉光</span><span class="ctrl-val" data-val="haloGlow">100%</span></span>
+        <input type="range" data-param="haloGlow" min="0" max="200" step="5" value="100" />
+      </label>
+
+      <label class="ctrl-slider">
+        <span class="ctrl-row"><span>鼠标星辰拖尾</span><span class="ctrl-val" data-val="cursorTrail">100%</span></span>
+        <input type="range" data-param="cursorTrail" min="0" max="200" step="5" value="100" />
+      </label>
+
+      <div class="divider"></div>
+
+      <label class="ctrl-toggle">
+        <span>睡梦 z Z 气泡</span>
+        <span class="switch">
+          <input type="checkbox" data-bool="sleepyZ" checked />
+          <span class="switch-track"></span>
+        </span>
+      </label>
+
+      <label class="ctrl-toggle">
+        <span>猫耳弹动与点击互动</span>
+        <span class="switch">
+          <input type="checkbox" data-bool="earTwitch" checked />
+          <span class="switch-track"></span>
+        </span>
+      </label>
+
+      <div class="divider"></div>
+
+      <div class="ctrl-slider">
+        <span class="ctrl-row"><span>帧率限制</span><span class="ctrl-val" data-val="fpsLimit">跟随屏幕</span></span>
+        <div class="seg-group" id="fps-seg">
+          <button type="button" class="seg-btn active" data-fps="0">不限</button>
+          <button type="button" class="seg-btn" data-fps="60">60 FPS</button>
+          <button type="button" class="seg-btn" data-fps="30">30 省电</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-foot">
+      <span class="foot-hint">鼠标移至右上角唤出按钮<br />点猫猫头摸摸 · 点星星弹跳</span>
+      <button id="panel-reset" class="reset-btn" type="button">↺ 恢复默认</button>
+    </div>
+  </aside>
+
+  <script src="assets/textures.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
