@@ -1,6 +1,6 @@
 {
   "contentrating": "Everyone",
-  "description": "Nachoneko 云端酣睡动态壁纸（纯 WebGL1 + Canvas2D 离线渲染，适配 3440×1440 带鱼屏与任意屏幕比例）。\n\n✦ 原画无损拆层 + 类 Live2D 局部动画：睡眠呼吸、双耳随机弹动、尾巴轻摇、发丝/翅膀/蝴蝶结/丝带飘动、键帽波浪与光环浮沉\n✦ 跟手 2.5D 立体鼠标视差（丝带 / 云枕 / 抱枕键帽 / 人物光环 / 前景独立星星多深度分层）\n✦ 纯净粉彩氛围：漂浮白云、闪烁星辰、光环绕圈高光、睡梦 z Z 气泡与可调强度的星辰鼠标拖尾\n✦ 点击互动彩蛋：点击猫猫脑袋抖耳冒爱心，点击右侧独立小星星转圈弹跳\n✦ 针对 Wallpaper Engine 内嵌渲染器加固：零模糊滤镜、纯离线无外链、支持暂停与帧率限制",
+  "description": "Nachoneko 云端酣睡动态壁纸（纯 WebGL1 + Canvas2D 离线渲染，适配 3440×1440 带鱼屏与任意屏幕比例）。\n\n✦ 24 小时随本地时间渐变天色：晨曦奶桃 → 云蓝白昼 → 暮色橘粉 → 星月夜空（带月光着色与自适应夜间面板，也可固定配色）\n✦ 原画无损拆层 + 类 Live2D 局部动画：睡眠呼吸、双耳随机弹动、尾巴轻摇、发丝/翅膀/蝴蝶结/丝带飘动、键帽波浪与光环浮沉\n✦ 互动彩蛋：按顺序点亮底部 N→A→C→H→O→N→E→K→O 键帽触发「猫猫星雨」；点猫头抖耳冒爱心，点右侧小星星转圈弹跳，夜晚点弯月轻晃闪烁\n✦ 右上角隐藏式调节面板（默认隐藏，悬停右上角唤出；WE 桌面与浏览器均可使用），纯离线零外链、无模糊滤镜",
   "file": "index.html",
   "general": {
     "supportsaudioprocessing": false,
@@ -11,11 +11,24 @@
         "type": "color",
         "value": "0.929 0.965 1"
       },
+      "skymode": {
+        "order": 1,
+        "text": "天空时光",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          { "label": "随时间渐变（推荐）", "value": "auto" },
+          { "label": "固定 · 云蓝白昼", "value": "day" },
+          { "label": "固定 · 晨曦奶桃", "value": "dawn" },
+          { "label": "固定 · 暮色橘粉", "value": "sunset" },
+          { "label": "固定 · 星月夜空", "value": "night" }
+        ]
+      },
       "parallax": {
         "editable": true,
         "max": 200,
         "min": 0,
-        "order": 1,
+        "order": 2,
         "step": 5,
         "text": "鼠标视差 (%)",
         "type": "slider",
@@ -25,7 +38,7 @@
         "editable": true,
         "max": 200,
         "min": 0,
-        "order": 2,
+        "order": 3,
         "step": 5,
         "text": "整体动效幅度 (%)",
         "type": "slider",
@@ -35,7 +48,7 @@
         "editable": true,
         "max": 130,
         "min": 70,
-        "order": 3,
+        "order": 4,
         "step": 1,
         "text": "主体缩放 (%)",
         "type": "slider",
@@ -45,7 +58,7 @@
         "editable": true,
         "max": 200,
         "min": 0,
-        "order": 4,
+        "order": 5,
         "step": 5,
         "text": "漂浮白云 (%)",
         "type": "slider",
@@ -55,7 +68,7 @@
         "editable": true,
         "max": 200,
         "min": 0,
-        "order": 5,
+        "order": 6,
         "step": 5,
         "text": "星空与浮尘 (%)",
         "type": "slider",
@@ -65,7 +78,7 @@
         "editable": true,
         "max": 200,
         "min": 0,
-        "order": 6,
+        "order": 7,
         "step": 5,
         "text": "光环辉光 (%)",
         "type": "slider",
@@ -75,46 +88,43 @@
         "editable": true,
         "max": 200,
         "min": 0,
-        "order": 7,
+        "order": 8,
         "step": 5,
         "text": "鼠标星辰拖尾 (%)",
         "type": "slider",
         "value": 100
       },
+      "keycombo": {
+        "order": 9,
+        "text": "键帽连点彩蛋 (NACHONEKO 星雨)",
+        "type": "bool",
+        "value": true
+      },
       "sleepyz": {
-        "order": 8,
+        "order": 10,
         "text": "睡梦 z Z 气泡",
         "type": "bool",
         "value": true
       },
       "eartwitch": {
-        "order": 9,
+        "order": 11,
         "text": "猫耳弹动与点击互动",
         "type": "bool",
         "value": true
       },
       "fpslimit": {
-        "order": 10,
+        "order": 12,
         "text": "帧率限制",
         "type": "combo",
         "value": "0",
         "options": [
-          {
-            "label": "跟随屏幕 / 不限",
-            "value": "0"
-          },
-          {
-            "label": "流畅 60 FPS",
-            "value": "60"
-          },
-          {
-            "label": "省电 30 FPS",
-            "value": "30"
-          }
+          { "label": "跟随屏幕 / 不限", "value": "0" },
+          { "label": "流畅 60 FPS", "value": "60" },
+          { "label": "省电 30 FPS", "value": "30" }
         ]
       },
       "showpanel": {
-        "order": 11,
+        "order": 13,
         "text": "显示桌面内嵌调节面板（也可将鼠标移至桌面右上角呼出）",
         "type": "bool",
         "value": false
@@ -129,6 +139,6 @@
   ],
   "title": "Nachoneko · 云端酣睡动态壁纸 (带鱼屏适配)",
   "type": "web",
-  "version": 4,
+  "version": 5,
   "visibility": "private"
 }

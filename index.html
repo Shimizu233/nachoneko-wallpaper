@@ -10,11 +10,51 @@
       --ink: #4a6592;
       --ink-soft: #7f99c4;
       --line: #cfe0f8;
+      --line-soft: #e4effc;
+      --divider: #e9f2fd;
       --accent: #7daef2;
       --accent-strong: #5f95e6;
       --card: rgba(255, 255, 255, 0.95);
       --pill: rgba(255, 255, 255, 0.92);
+      --btn-bg: #f5faff;
+      --btn-hover: #e8f3ff;
+      --track: #e2effd;
+      --switch-off: #dce8f8;
+      --seg-bg: #eef5fe;
+      --seg-active: #ffffff;
+      --shadow-pill: rgba(124, 160, 214, 0.20);
+      --shadow-card: rgba(114, 152, 208, 0.24);
+      --hint: #8ea6cc;
+      --thumb-ring: #ffffff;
+      --badge: #ffd97d;
+      --badge-ring: #fff4cc;
     }
+
+    body.night-ui {
+      --sky: #162142;
+      --ink: #e8f0ff;
+      --ink-soft: #9bb4e4;
+      --line: #435b96;
+      --line-soft: #314578;
+      --divider: #2d4070;
+      --accent: #7faef7;
+      --accent-strong: #9bc3ff;
+      --card: rgba(22, 34, 68, 0.94);
+      --pill: rgba(24, 36, 72, 0.90);
+      --btn-bg: #25386b;
+      --btn-hover: #314783;
+      --track: #2e4275;
+      --switch-off: #35497e;
+      --seg-bg: #1d2d59;
+      --seg-active: #395392;
+      --shadow-pill: rgba(8, 14, 34, 0.42);
+      --shadow-card: rgba(6, 10, 28, 0.50);
+      --hint: #8ea7d8;
+      --thumb-ring: #1d2d59;
+      --badge: #ffe694;
+      --badge-ring: rgba(255, 230, 148, 0.22);
+    }
+
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -53,22 +93,22 @@
       font-weight: 700;
       letter-spacing: 0.02em;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(124, 160, 214, 0.18);
+      box-shadow: 0 6px 20px var(--shadow-pill);
       opacity: 0;
       pointer-events: none;
       transform: translateY(-8px);
-      transition: transform 0.10s ease-out, box-shadow 0.16s ease, background 0.16s ease, opacity 0.10s ease-out;
+      transition: transform 0.10s ease-out, box-shadow 0.16s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease, opacity 0.10s ease-out;
     }
     body.corner-hot #panel-toggle {
       opacity: 1;
       pointer-events: auto;
       transform: translateY(0);
-      transition: transform 0.18s ease, box-shadow 0.16s ease, background 0.16s ease, opacity 0.20s ease;
+      transition: transform 0.18s ease, box-shadow 0.16s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease, opacity 0.20s ease;
     }
     #panel-toggle:hover {
       transform: translateY(1px);
-      background: #ffffff;
-      box-shadow: 0 8px 24px rgba(124, 160, 214, 0.26);
+      background: var(--btn-hover);
+      box-shadow: 0 8px 24px var(--shadow-card);
     }
     body.panel-open #panel-toggle {
       opacity: 0;
@@ -76,7 +116,7 @@
       transform: translateY(-6px);
     }
 
-    /* Compact pastel cloud control card (solid translucent surface for CEF/WE GPU safety) */
+    /* Enlarged pastel control card (solid translucent surface for CEF/WE GPU safety) */
     #panel {
       position: fixed;
       top: 38px;
@@ -85,15 +125,23 @@
       width: 348px;
       max-height: calc(100vh - 76px);
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
       border-radius: 24px;
       border: 1.5px solid var(--line);
       background: var(--card);
-      box-shadow: 0 14px 36px rgba(114, 152, 208, 0.22);
-      padding: 15px 20px 14px;
+      box-shadow: 0 14px 36px var(--shadow-card);
+      padding: 15px 18px 14px;
       opacity: 0;
       pointer-events: none;
       transform: translateY(-10px) scale(0.98);
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    #panel::-webkit-scrollbar { width: 5px; }
+    #panel::-webkit-scrollbar-track { background: transparent; }
+    #panel::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 999px;
     }
     body.panel-open #panel {
       opacity: 1;
@@ -107,7 +155,7 @@
       justify-content: space-between;
       padding-bottom: 10px;
       margin-bottom: 10px;
-      border-bottom: 1px solid #e4effc;
+      border-bottom: 1px solid var(--line-soft);
     }
     .panel-title {
       font-size: 16px;
@@ -122,15 +170,16 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #ffd97d;
-      box-shadow: 0 0 0 3px #fff4cc;
+      background: var(--badge);
+      box-shadow: 0 0 0 3px var(--badge-ring);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
     }
     .icon-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      border: 1px solid #dce9fb;
-      background: #f5faff;
+      border: 1px solid var(--line);
+      background: var(--btn-bg);
       color: var(--ink-soft);
       font-size: 18px;
       line-height: 1;
@@ -138,17 +187,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.22s ease;
     }
     .icon-btn:hover {
-      background: #e8f3ff;
+      background: var(--btn-hover);
       color: var(--ink);
     }
 
     .ctrl-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8.5px;
     }
     .ctrl-slider {
       display: flex;
@@ -159,14 +208,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
+      gap: 8px;
     }
     .ctrl-val {
       font-variant-numeric: tabular-nums;
       color: var(--ink-soft);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
+      white-space: nowrap;
     }
     input[type="range"] {
       -webkit-appearance: none;
@@ -174,19 +225,19 @@
       width: 100%;
       height: 7px;
       border-radius: 999px;
-      background: #e2effd;
+      background: var(--track);
       outline: none;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
-      background: #ffffff;
+      background: var(--thumb-ring);
       border: 3px solid var(--accent);
-      box-shadow: 0 2px 6px rgba(95, 149, 230, 0.28);
+      box-shadow: 0 2px 6px rgba(95, 149, 230, 0.30);
       transition: transform 0.12s ease, border-color 0.12s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
@@ -194,17 +245,85 @@
       border-color: var(--accent-strong);
     }
     input[type="range"]::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
-      background: #ffffff;
+      background: var(--thumb-ring);
       border: 3px solid var(--accent);
-      box-shadow: 0 2px 6px rgba(95, 149, 230, 0.28);
+      box-shadow: 0 2px 6px rgba(95, 149, 230, 0.30);
+    }
+
+    /* 24h Colorful Time-of-Day Gradient Scrubber */
+    #time-preview-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 7px 9px 8px;
+      border-radius: 12px;
+      background: var(--seg-bg);
+      border: 1px solid var(--line-soft);
+    }
+    #time-preview-wrap.hidden {
+      display: none;
+    }
+    .time-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .time-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #time-readout {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      font-weight: 800;
+    }
+    #time-now-btn {
+      border: 1px solid var(--line);
+      background: var(--btn-bg);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    #time-now-btn.previewing {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    #time-now-btn:hover {
+      filter: brightness(1.06);
+    }
+    #time-slider {
+      height: 10px;
+      border: 1px solid rgba(130, 155, 200, 0.30);
+      background: linear-gradient(
+        90deg,
+        #1b2952 0%,
+        #2c3b6e 18%,
+        #ffd9dc 26%,
+        #d8ecff 35%,
+        #edf6ff 52%,
+        #ffe2c8 70%,
+        #f3b8d0 76%,
+        #3b4b82 83%,
+        #1b2952 100%
+      );
     }
 
     .divider {
       height: 1px;
-      background: #e9f2fd;
+      background: var(--divider);
       margin: 2px 0;
     }
 
@@ -212,14 +331,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
     .switch {
       position: relative;
-      width: 44px;
-      height: 24px;
+      width: 42px;
+      height: 23px;
       flex-shrink: 0;
     }
     .switch input {
@@ -232,7 +351,7 @@
       position: absolute;
       inset: 0;
       border-radius: 999px;
-      background: #dce8f8;
+      background: var(--switch-off);
       transition: background 0.16s ease;
     }
     .switch-track::after {
@@ -240,75 +359,81 @@
       position: absolute;
       top: 3px;
       left: 3px;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 1px 4px rgba(80, 114, 168, 0.25);
+      box-shadow: 0 1px 4px rgba(40, 62, 108, 0.28);
       transition: transform 0.16s ease;
     }
     .switch input:checked + .switch-track {
       background: var(--accent);
     }
     .switch input:checked + .switch-track::after {
-      transform: translateX(20px);
+      transform: translateX(19px);
     }
 
     .seg-group {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: #eef5fe;
+      gap: 5px;
+      background: var(--seg-bg);
       padding: 4px;
-      border-radius: 12px;
+      border-radius: 11px;
+    }
+    .seg-group.sky-5 {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      padding: 3px;
     }
     .seg-btn {
       border: 0;
       background: transparent;
       color: var(--ink-soft);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 7px 6px;
-      border-radius: 9px;
+      padding: 6px 3px;
+      border-radius: 8px;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     }
     .seg-btn.active {
-      background: #ffffff;
+      background: var(--seg-active);
       color: var(--ink);
-      box-shadow: 0 2px 6px rgba(114, 152, 208, 0.18);
+      box-shadow: 0 2px 6px rgba(40, 72, 128, 0.18);
     }
 
     .panel-foot {
-      margin-top: 11px;
-      padding-top: 10px;
-      border-top: 1px solid #e4effc;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--line-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
     .foot-hint {
-      font-size: 12.5px;
-      color: #8ea6cc;
-      line-height: 1.35;
+      font-size: 12px;
+      color: var(--hint);
+      line-height: 1.38;
     }
     .reset-btn {
-      border: 1px solid #cfe0f8;
-      background: #f5faff;
+      border: 1px solid var(--line);
+      background: var(--btn-bg);
       color: var(--ink);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.14s ease;
+      transition: background 0.14s ease, border-color 0.22s ease;
     }
     .reset-btn:hover {
-      background: #e5f1ff;
+      background: var(--btn-hover);
     }
   </style>
 </head>
@@ -330,6 +455,30 @@
     </div>
 
     <div class="ctrl-list">
+      <div class="ctrl-slider">
+        <span class="ctrl-row"><span>天空时光</span><span class="ctrl-val" data-val="skyMode">随时间</span></span>
+        <div class="seg-group sky-5" id="sky-seg">
+          <button type="button" class="seg-btn active" data-sky="auto">随时间</button>
+          <button type="button" class="seg-btn" data-sky="day">云蓝</button>
+          <button type="button" class="seg-btn" data-sky="dawn">晨曦</button>
+          <button type="button" class="seg-btn" data-sky="sunset">暮色</button>
+          <button type="button" class="seg-btn" data-sky="night">夜空</button>
+        </div>
+      </div>
+
+      <div id="time-preview-wrap">
+        <div class="time-head">
+          <span class="time-head-left">
+            <span>时光预览</span>
+            <span id="time-readout">12:30</span>
+          </span>
+          <button id="time-now-btn" type="button">回到现在</button>
+        </div>
+        <input id="time-slider" type="range" min="0" max="1439" step="5" value="750" aria-label="预览 24 小时天空颜色" />
+      </div>
+
+      <div class="divider"></div>
+
       <label class="ctrl-slider">
         <span class="ctrl-row"><span>鼠标视差</span><span class="ctrl-val" data-val="parallax">100%</span></span>
         <input type="range" data-param="parallax" min="0" max="200" step="5" value="100" />
@@ -368,6 +517,14 @@
       <div class="divider"></div>
 
       <label class="ctrl-toggle">
+        <span>键帽连点彩蛋</span>
+        <span class="switch">
+          <input type="checkbox" data-bool="keyCombo" checked />
+          <span class="switch-track"></span>
+        </span>
+      </label>
+
+      <label class="ctrl-toggle">
         <span>睡梦 z Z 气泡</span>
         <span class="switch">
           <input type="checkbox" data-bool="sleepyZ" checked />
@@ -396,7 +553,7 @@
     </div>
 
     <div class="panel-foot">
-      <span class="foot-hint">鼠标移至右上角唤出按钮<br />点猫猫头摸摸 · 点星星弹跳</span>
+      <span class="foot-hint">依次点亮 NACHONEKO 下星雨<br />点猫猫头摸摸 · 点星星/月亮互动</span>
       <button id="panel-reset" class="reset-btn" type="button">↺ 恢复默认</button>
     </div>
   </aside>
