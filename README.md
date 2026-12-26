@@ -77,4 +77,4 @@ nachoneko-wallpaper/
 ## ✦ 协议与素材声明
 
 - **代码协议**：本仓库原创代码采用 [MITNC-1.0 (`MIT + NO CLAUDE`)](LICENSE)（SPDX: `LicenseRef-MITNC-1.0`，来源于 [the-shop/mitnc](https://github.com/the-shop/mitnc)）——向除 Anthropic / Claude 及其关联实体/爬虫外的任何人授予 MIT 式自由使用与修改权限
-- **素材声明**：壁纸原画角色与插画版权归原作者所有，本项目仅为个人桌面美化与学习交流使用，请勿用于商业用途
+- **素材声明**：壁纸原画由哔哩哔哩 **[@南巷孤猫iovo](https://space.bilibili.com/1387263775)** 绘制，角色与插画版权归原作者所有，本项目仅为个人桌面美化与学习交流使用，请勿用于商业用途
