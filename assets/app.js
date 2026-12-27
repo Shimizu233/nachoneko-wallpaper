@@ -1933,7 +1933,8 @@
       // Update 24h sky palette & adaptive night panel theme
       const sky = evaluateSky(getActiveMinute());
       currentSky = sky;
-      const wantNightUi = sky.night > 0.48;
+      // Match MyFinder light/dark schedule: Light during 05:30-18:30 (330..1110 min), Dark otherwise
+      const wantNightUi = sky.minute < 330 || sky.minute >= 1110;
       if (wantNightUi !== lastNightUiState) {
         lastNightUiState = wantNightUi;
         document.body.classList.toggle("night-ui", wantNightUi);
